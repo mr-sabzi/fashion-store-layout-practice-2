@@ -8,7 +8,7 @@ export default function Header() {
         <>
             <div className={`w-full h-[75px] bg-goldc1 top-0 ${location.pathname === "/" ? "" : "hidden"}`}>
             </div>
-            <div className={`w-full ${location.pathname === "/" ? "h-[100px]" : "h-[149px]"} ${location.pathname === "/login"|| location.pathname === "/signup" ? "hidden" : "flex"} relative flex items-center justify-center shadow-boxshadow1`}>
+            <div className={`w-full ${location.pathname === "/" ? "h-[100px]" : "h-[149px]"} ${location.pathname === "/login"|| location.pathname === "/signup" ? "hidden" : "flex"} relative flex items-center justify-center ${location.pathname === "/" ? "" : "shadow-boxshadow1"} `}>
                 <HeaderC />
             </div>
         </>
