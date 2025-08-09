@@ -10,6 +10,6 @@ export default function App() {
           <Route index />
         </Routes>
       </Layout>
-    </BrowserRouter>
+    </BrowserRouter> 
   )
 }
