@@ -24,12 +24,10 @@ export default function FormSignUp() {
             <div className="w-1/2">
                 <Img src="src/assets/images/sport.png" classname="w-full" />
             </div>
-            <div className="w-[460px] flex flex-col items-end">
-                <H1 classname="border-r-[5px] border-yellowc text-right text-[36px] pr-[1rem] m-[16px] mb-[20px]">ایجاد حساب کاربری</H1>
+            <div className="w-[460px] flex flex-col items-end mt-[50px]">
+                <H1 classname="border-r-[5px] border-yellowc text-right text-[36px] pr-[1rem] mb-[40px]">ایجاد حساب کاربری</H1>
                 <Form onsubmit={handleSubmit((data) => {
                     alert("موفق")
-                    navigate('/login')
-
                 })} classname=" flex flex-col items-end">
 
                     <div className="w-full flex flex-wrap justify-end items-center flex-row-reverse gap-x-[20px] ">
@@ -63,7 +61,7 @@ export default function FormSignUp() {
                         <Span classname={`${errors.chek ? "errorfield text-red-600" : "text-bluec1"}`}>{errors.chek ? errors.chek.message : "پذیرفتن حریم خصوصی"}</Span>
                         <Input type="checkbox" {...register("chek", { required: "حریم خصوصی  را باید پذیرفت!" })} />
                     </div>
-                    <Button type="submit" classname="w-[460px] text-center bg-yellowc text-white rounded-[10px] p-[10px] active::bg-black">ثبت نام</Button>
+                    <Button type="submit" classname="w-[460px] text-center bg-yellowc text-white rounded-[10px] p-[10px] mt-[10px] active::bg-black">ثبت نام</Button>
                 </Form>
                 <P classname="w-[460px] text-[14px] font-yekan font-medium text-center m-[10px]">
                     من قبلا ثبت نام کرده ام ؟
