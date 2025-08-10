@@ -40,10 +40,10 @@ export default function FormSignUp() {
 
                         <P classname="errorfield">{errors?.name?.message}</P>
                     </div>
-                    <Input type="text"  {...register('number', { required: "شماره موبایل الزامی است!", maxLength: { value: 11, message: "لطفا شماره موبایل را درست وارد کنید" }, minLength: { value: 10 || 11, message: " لطفا شماره موبایل را درست وارد کنید" }, pattern: { value: /^[0-9]+$/, message: "فقط عدد میتوان وارد کرد" } })} classname="inputsignup" placholder="شماره موبایل " />
+                    <Input type="text"  {...register('number', { required: "شماره موبایل الزامی است!", maxLength: { value: 11, message: "لطفا شماره موبایل را درست وارد کنید" }, minLength: { value: 10 || 11, message: " لطفا شماره موبایل را درست وارد کنید" }, pattern: { value: /^[0-9]+$/, message: "فقط عدد میتوان وارد کرد" } })} classname="inputsignup outline-none" placholder="شماره موبایل " />
                     <P classname="errorfield">{errors?.number?.message}</P>
                     <div className="inputsignup flex justify-between">
-                        <Button onclick={() => setEye(!eye)}>
+                        <Button type="button" onclick={() => setEye(!eye)}>
                             <Icon name={!eye ? "noteye" : "eye"} />
                         </Button>
                         <Input type={!eye ? "password" : "text"} {...register('password', { required: "!پسورد الزامی است", minLength: { value: 8, message: " نباید از 8 کارکتر کمتر باشد" } })} classname="w-full text-right outline-none border-0" placholder="رمز عبور" />
@@ -51,7 +51,7 @@ export default function FormSignUp() {
                     <P classname="errorfield">{errors?.password?.message}</P>
 
                     <div className="inputsignup flex justify-between">
-                        <Button onclick={() => setEye1(!eye1)}>
+                        <Button type="button" onclick={() => setEye1(!eye1)}>
                             <Icon name={!eye1 ? "noteye" : "eye"} />
                         </Button>
                         <Input type={!eye1 ? "password" : "text"} {...register('confrimpassword', { required: "تایید رمز عبور!", validate: (value) => value === password || "رمز عبور یکسان نیست!" })} classname="w-full text-right outline-none border-0" placholder="تایید رمز عبور" />
