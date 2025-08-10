@@ -1,5 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Layout from "./component/partial/Layout/Layout"
+import HomePage from "./pages/HomePage"
+import Login from "./pages/Login"
+import NotFound from "./pages/NotFound"
+import SignUp from "./pages/SignUp"
+import ProductDeatails from "./pages/ProductDeatails"
 
 
 export default function App() {
@@ -7,9 +12,14 @@ export default function App() {
     <BrowserRouter>
       <Layout>
         <Routes>
-          <Route index />
+          <Route index element={<HomePage />} />
+          <Route path="/product" element={<Product />} />
+          <Route path="/product:id" element={<ProductDeatails />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>
-    </BrowserRouter> 
+    </BrowserRouter>
   )
 }
