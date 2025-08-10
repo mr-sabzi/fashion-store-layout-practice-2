@@ -5,6 +5,7 @@ import Login from "./pages/Login"
 import NotFound from "./pages/NotFound"
 import SignUp from "./pages/SignUp"
 import ProductDeatails from "./pages/ProductDeatails"
+import Product from "./pages/Product"
 
 
 export default function App() {

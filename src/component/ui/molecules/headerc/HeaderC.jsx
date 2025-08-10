@@ -22,10 +22,12 @@ export default function HeaderC() {
                     <Span classname="px-[8px] bg-yellowc rounded-full absolute top-[-10px] right-[-10px]">0</Span>
                 </div>
                 <div>
-                    <Button classname="w-[212px] flex gap-[5px] font-semibold	text-black justify-center border border-yellowc rounded-[10px] p-[10px]">
-                        <Span classname="font-vazir text-[18px]">ورود / ثبت نام</Span>
-                        <Icon name="login" />
-                    </Button>
+                    <Link to="/signup">
+                        <Button classname="w-[212px] flex gap-[5px] font-semibold	text-black justify-center border border-yellowc rounded-[10px] p-[10px]">
+                            <Span classname="font-vazir text-[18px]">ورود / ثبت نام</Span>
+                            <Icon name="login" />
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </div>

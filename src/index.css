@@ -8,3 +8,19 @@
     font-weight: 200;
     src: url(src/assets/fonts/Vazirmatn-ExtraLight.ttf);
 }
+
+@font-face {
+    font-family: 'yekan';
+    font-weight: 500;
+    src: url(src/assets/fonts/BYekan.ttf);
+}
+
+@layer components {
+    .inputsignup {
+        @apply w-[460px] p-[10px] rounded-[10px] text-right border border-[#333333B2]
+    }
+
+    .errorfield {
+        @apply text-right w-full m-[5px] mr-2 font-extralight text-[14px] text-yellowc
+    }
+}

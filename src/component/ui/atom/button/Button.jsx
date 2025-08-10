@@ -1,3 +1,3 @@
-export default function Button({ onclick, classname, children}) {
-    return <button onClick={onclick} className={classname}>{children}</button>
+export default function Button({ onclick, type, classname, children }) {
+    return <button type={type} onClick={onclick} className={classname}>{children}</button>
 }
