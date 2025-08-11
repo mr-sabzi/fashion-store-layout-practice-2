@@ -8,19 +8,26 @@ export default {
     extend: {
       boxShadow: {
         'boxshadow1': '0 2px 33.5px 0 #00000040',
+        'shadow2': '0 10px 32px -0 #00000040',
       },
-      colors:{
-        "yellowc":"#F0C400",
-        "goldc1":"#948A676B",
-        "khakestary":"#282828",
-        "white1/4":"#FFFFFF40",
-        "whit2/3":"#FFFFFFB2",
-        "bluec1":"#1E44C9"
+      colors: {
+        "yellowc": "#F0C400",
+        "goldc1": "#948A676B",
+        "khakestary": "#282828",
+        "white1/4": "#FFFFFF40",
+        "whit2/3": "#FFFFFFB2",
+        "bluec1": "#1E44C9"
       },
       fontFamily: {
         'vazir': ["vazir"],
-        'yekan':['yekan']
-      }
+        'yekan': ['yekan'],
+        'Iraniansans': ['Iraniansans'],
+
+      },
+      backgroundImage: {
+        'hero-baner': "url('src/assets/images/herobaner.png')",
+      },
+
     },
   },
   plugins: [],
