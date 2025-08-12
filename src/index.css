@@ -15,6 +15,10 @@
     font-family: 'Iraniansans';
     src: url(src/assets/fonts/IranianSans.ttf);
 }
+@font-face {
+    font-family: 'Inter';
+    src: url(src/assets/fonts/InterRegular.otf);
+}
 
 @layer components {
     .inputsignup {

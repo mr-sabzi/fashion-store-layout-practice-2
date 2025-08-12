@@ -8,7 +8,8 @@ export default {
     extend: {
       boxShadow: {
         'boxshadow1': '0 2px 33.5px 0 #00000040',
-        'shadow2': '0 10px 32px -0 #00000040',
+        'shadow2': '0 10px 32px 0 #00000040',
+        'shadow3': '0 0 10px 0 #00000033',
       },
       colors: {
         "yellowc": "#F0C400",
@@ -22,6 +23,7 @@ export default {
         'vazir': ["vazir"],
         'yekan': ['yekan'],
         'Iraniansans': ['Iraniansans'],
+        'Inter' : ['Inter']
 
       },
       backgroundImage: {

@@ -1,21 +1,37 @@
-// import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-// import { api } from "../../services/api";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { api } from "../../services/api";
 
-// const initialState = {
-//     loding: false,
-//     product: [],
-//     error: false
-// }
+const initialState = {
+    loading: false,
+    product: [],
+    error: false
+}
 
-// const fetchProducts = createAsyncThunk('products/fetchProducts', () => {
-//     const data = api.get('products')
-//     return data.data.product
-// })
+export const fetchProducts = createAsyncThunk('products/fetchProducts', async () => {
+    const res = await api.get('/products')
+    console.log(res.data.products);
+    return res.data.products
+})
 
-// const productSlice = createSlice({
-//     name: "products",
-//     initialState,
-//     extraReducers: (builder) => {
-
-//     }
-// })
+const productSlice = createSlice({
+    name: "products",
+    initialState,
+    extraReducers: (builder) => {
+        builder.addCase(fetchProducts.pending, (state) => {
+            state.loading = true;
+            state.product = []
+            state.error = false;
+        })
+        builder.addCase(fetchProducts.fulfilled, (state, action) => {
+            state.loading = false;
+            state.product = action.payload;
+            state.error = false;
+        })
+        .addCase(fetchProducts.rejected, (state, action) => {
+            state.loading = false;
+            state.product = []
+            state.error = action.payload || action.error.message || "خطای نامعلوم";
+          });
+    }
+})
+export default productSlice.reducer
