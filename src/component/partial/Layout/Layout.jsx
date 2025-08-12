@@ -7,10 +7,6 @@ export default function Layout({children}) {
             <div><Header /></div>
             <div>{children}</div>
             <div><Footer /></div>
-            <div>
-                <Header />
-                {children}
-            </div>
         </>
     )
 }
