@@ -4,15 +4,20 @@
 
 @font-face {
     font-family: 'vazir';
-    font-style: ExtraLight;
-    font-weight: 200;
     src: url(src/assets/fonts/Vazirmatn-ExtraLight.ttf);
 }
 
 @font-face {
     font-family: 'yekan';
-    font-weight: 500;
     src: url(src/assets/fonts/BYekan.ttf);
+}
+@font-face {
+    font-family: 'Iraniansans';
+    src: url(src/assets/fonts/IranianSans.ttf);
+}
+@font-face {
+    font-family: 'Inter';
+    src: url(src/assets/fonts/InterRegular.otf);
 }
 
 @layer components {
