@@ -7,7 +7,6 @@ export default function PopularProducts() {
     const navigate = useNavigate()
 
     const PopularProduct = [...product].sort((a, b) => b.rating - a.rating).slice(0, 6)
-
     if (loading) return <h1>loading...</h1>
     if (error === "Network Error" ) return navigate('/d')
     if (error === "Request failed with status code 404") return navigate('/f')

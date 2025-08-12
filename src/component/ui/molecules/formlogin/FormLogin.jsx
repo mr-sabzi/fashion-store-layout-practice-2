@@ -20,6 +20,7 @@ export default function FormLogin() {
         <div className="w-[87%] h-fit flex justify-between font-vazir font-bold">
             <div className="w-1/2">
                 <Img src="src/assets/images/sport.png" classname="w-full" />
+                
             </div>
             <div className="w-[460px] flex flex-col items-end gap-4 mt-[50px]">
                 <H1 classname="border-r-[5px] border-yellowc text-right text-[36px] pr-[1rem] mb-[40px]">ایجاد حساب کاربری</H1>
