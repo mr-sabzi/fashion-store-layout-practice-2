@@ -1,8 +1,10 @@
-
+import HeaderProducts from "../../molecules/headerProducts/headerProducts";
 export default function Products() {
-    return(
-        <>
-        aasdas
-        </>
-    )
+  return (
+    <>
+      <div className="w-full flex flex-col items-center">
+        <HeaderProducts />
+      </div>
+    </>
+  );
 }

@@ -29,3 +29,6 @@
         @apply text-right w-full m-[5px] mr-2 font-extralight text-[14px] text-yellowc
     }
 }
+.rtl{
+    direction: rtl;
+}
