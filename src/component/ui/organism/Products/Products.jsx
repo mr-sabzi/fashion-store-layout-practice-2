@@ -51,6 +51,7 @@ export default function Products() {
       <Pagination
         totalPosts={sort.length}
         postsPerPage={postsPerPage}
+          currentPage={currentPage}
         setcurrentPage={setcurrentPage}
       />
     </div>

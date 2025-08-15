@@ -18,7 +18,7 @@ export default function HeaderProducts({ setactiv, activ }) {
             <li
               key={cat}
               className={`text-[16.5px] cursor-pointer transition-colors ${
-                activ === cat ? "font-bold text-red-500" : "text-black"
+                activ === cat ? "font-bold text-[#F0C400]" : "text-black"
               }`}
               onClick={() => setactiv(cat)}
             >
