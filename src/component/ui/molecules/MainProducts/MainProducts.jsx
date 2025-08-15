@@ -13,7 +13,7 @@ export default function MainProducts({ data }) {
 
                         <div className=" gap-10 w-full grid-cols-5  grid">
                             {data.map((item, index) => (
-                                <div type={index} className="h-[280px] w-[253px] justify-between flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4">
+                                <div type={index} className="h-[280px] w-[223px] justify-between flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4">
                                     <Img classname="h-[170px]" src={item.thumbnail} />
                                     <P>{item.title}</P>
                                     <div className="flex justify-between">
