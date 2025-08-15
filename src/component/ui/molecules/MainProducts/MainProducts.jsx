@@ -9,12 +9,12 @@ export default function MainProducts({ data }) {
         {data.map((item, index) => (
           <div
             key={index}
-            className="h-[280px] w-[223px] justify-between flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4"
+            className="h-[330px] w-[223px] justify-between flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4"
           >
             <Img classname="h-[170px]" src={item.thumbnail} />
             <P>{item.title}</P>
             <div className="flex justify-between">
-              <Span classname="rtl font-vazir">{item.price} تومان</Span>
+              <Span classname="rtl font-vazir w-full  flex justify-center">{item.price} تومان</Span>
             </div>
           </div>
         ))}
