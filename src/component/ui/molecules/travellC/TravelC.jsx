@@ -1,10 +1,20 @@
+import H1 from "../../atom/h1/H1"
 import Img from "../../atom/img/Img"
-
-function TravelC({thumbnail, id, index}) {
+import { Palette } from "color-thief-react"
+function TravelC({ thumbnail, id, index }) {
     return (
-        <div className={`w-[24%] bg-green-700 grid place-items-center rounded-[10px] ${index === 0 && "h-[293px] bg-gradient-to-t from-[#212121] to-[#477558]"} ${index === 1 && "h-[293px] bg-gradient-to-t from-[#5f4233] to-[#373737]"} ${index === 2 && "h-[435px] bg-gradient-to-t from-[#a6998d] to-[#3d3732]"} ${index === 3 && "h-[435px] bg-gradient-to-t from-[#ffe5bd] to-[#292929]"} ${index === 4 && "h-[435px] lg:mt-[-140px] bg-gradient-to-t from-[#ba2639] to-[#232323]"} ${index === 5 && "[435px] lg:mt-[-140px] bg-gradient-to-t from-[#767676] to-[#d6d6d8]"} ${index === 6 && "h-[293px] bg-gradient-to-t from-[#010103] to-[#9a8762]"} ${index === 7 && "h-[293px] bg-gradient-to-t from-[#f8cf76] to-[#774e33]"}`}>
-            <Img src={thumbnail} />
-        </div>
+        <Palette src={thumbnail} crossOrigin="anonymous" format="hex" colorCount={2}>
+            {({ data, loading }) => {
+                if (loading) return <H1>loding ...</H1>
+                const gradient = data ? `linear-gradient(to right ,${data[0]},${data[1]})` : '#000'
+                console.log(data);
+                return (
+                    <div className={`w-[24%] bg-green-700 grid place-items-center rounded-[10px] ${index === 0 && "h-[293px]"} ${index === 1 && "h-[293px] "} ${index === 2 && "h-[435px] "} ${index === 3 && "h-[435px] "} ${index === 4 && "h-[435px] lg:mt-[-140px] "} ${index === 5 && "[435px] lg:mt-[-140px] "} ${index === 6 && "h-[293px] "} ${index === 7 && "h-[293px] "}`} style={{ background: gradient }}>
+                        <Img crossOrigin="anonymous" src={thumbnail} />
+                    </div>
+                )
+            }}
+        </Palette>
     )
 }
 
