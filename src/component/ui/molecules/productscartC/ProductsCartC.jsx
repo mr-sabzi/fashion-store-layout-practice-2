@@ -45,8 +45,8 @@ function ProductsCartC() {
                                     <Icon name="removeproductofcart" />
                                 </Button>
                                 <div className='flex flex-col gap-1'>
-                                    <P classname='font-BYekan text-yellowc font-normal text-[18px]'>${(item.price * item.qyn - (item.price * item.qyn * item.discountPercentage / 100)).toFixed(3)}</P>
-                                    <P classname='font-BYekan line-through text-[#00000099] font-normal text-[18px]'>${item.price * item.qyn}</P>
+                                    <P classname='font-BYekan text-yellowc font-normal text-[18px]'>${(item.price * item.qyn - (item.price * item.qyn * item.discountPercentage / 100)).toFixed(2)}</P>
+                                    <P classname='font-BYekan line-through text-[#00000099] font-normal text-[18px]'>${(item.price * item.qyn).toFixed(2)}</P>
                                 </div>
                             </div>
                         </div>

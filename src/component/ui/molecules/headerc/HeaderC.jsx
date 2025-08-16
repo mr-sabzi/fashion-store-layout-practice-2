@@ -4,8 +4,9 @@ import Ul from "../../atom/ul/Ul";
 import Li from "../../atom/li/Li";
 import Span from "../../atom/span/Span";
 import Button from "../../atom/button/Button"
+import { useSelector } from "react-redux";
 export default function HeaderC() {
-
+    const store= useSelector((store)=>store.shopingcart.cart).length
     return (
         <div className="w-[90%] flex justify-between flex-row-reverse">
             <div className="flex items-center gap-[55px]">
@@ -23,7 +24,7 @@ export default function HeaderC() {
                 <Link to="/shoppingcart">
                     <div className="relative">
                         <Icon name="cart" />
-                        <Span classname="px-[8px] bg-yellowc rounded-full absolute top-[-10px] right-[-10px]">0</Span>
+                        <Span classname="px-[8px] bg-yellowc rounded-full absolute top-[-10px] right-[-10px]">{store}</Span>
                     </div>
                 </Link>
                 <div>
