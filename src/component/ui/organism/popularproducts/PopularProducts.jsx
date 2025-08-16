@@ -6,8 +6,7 @@ export default function PopularProducts({data}) {
     const { loading, error } = useSelector((state) => state.product)
     const navigate = useNavigate()
     if (loading) return <h1>loading...</h1>
-    if (error === "Network Error" ) return navigate('/d')
-    if (error === "Request failed with status code 404") return navigate('/f')
+    if (error) return <h1>loading...</h1>
     return (
         <div className="flex flex-col items-center w-full gap-10">
             <H1 classname="font-vazir text-[34px] text-[#000000E5] font-normal">محصولات محبوب</H1>

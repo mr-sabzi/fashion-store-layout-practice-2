@@ -12,6 +12,7 @@ function SliderTopDiscount() {
     const sortByDiscount = [...product].sort((a, b) => b.discountPercentage - a.discountPercentage).slice(0, 9)
     const swiperRef = useRef(null);
     if (loading) return <H1>ffff</H1>
+    if (error) return <H1>{error}</H1>
     return (
         <div className='w-[78.33%] h-[460px] bg-[#F0C400] flex flex-row-reverse items-end relative rounded-[31px] py-[20px]'>
             <ContenSliderTopDiscount />
