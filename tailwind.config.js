@@ -40,5 +40,11 @@ export default {
 
     },
   },
+<<<<<<< HEAD
   plugins: [],
+=======
+  plugins: [
+
+  ],
+>>>>>>> 3e47cec548bf5d72029122db98c936e93f9acb82
 }

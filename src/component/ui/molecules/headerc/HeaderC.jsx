@@ -11,7 +11,7 @@ export default function HeaderC() {
             <div className="flex items-center gap-[55px]">
                 <Ul classname="flex flex-row-reverse gap-[30px] font-vazir text-[20px]">
                     <Link to="/"><Li>صفحه اصلی</Li></Link>
-                    <Link to="/"><Li>محصولات</Li></Link>
+                    <Link to="/product"><Li>محصولات</Li></Link>
                     <Link to="/"><Li>فروش ویژه</Li></Link>
                     <Link to="/"><Li>درباره ما</Li></Link>
                 </Ul>

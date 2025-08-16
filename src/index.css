@@ -54,6 +54,11 @@
         @apply text-right w-full m-[5px] mr-2 font-extralight text-[14px] text-yellowc
     }
 
+}
+.rtl{
+    direction: rtl;
+}
+
     @keyframes scroll {
         0% {
             transform: translateX(115%);
@@ -67,4 +72,3 @@
         display: inline-block;
         animation: scroll 8s linear infinite;
     }
-}
