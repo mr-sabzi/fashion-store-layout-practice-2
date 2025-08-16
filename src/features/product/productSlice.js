@@ -8,7 +8,7 @@ const initialState = {
 }
 
 export const fetchProducts = createAsyncThunk('products/fetchProducts', async () => {
-    const res = await api.get('/products')
+    const res = await api.get('/products?limit=200')
     console.log(res.data.products);
     return res.data.products
 })
