@@ -7,9 +7,9 @@ function ShoppingCartContent() {
     return (
         <div className='flex flex-col items-center gap-4'>
             <TitleShopping />
-            <div>
-                <ProductAdde />
+            <div className='flex gap-9 '>
                 <TotalPriceProductAdded />
+                <ProductAdde />
             </div>
         </div>
     )

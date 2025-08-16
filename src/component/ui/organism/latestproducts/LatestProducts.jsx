@@ -1,14 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import CartProductf from "../../molecules/cartproduct/CartProductLast";
 import { useSelector } from "react-redux";
+import H1 from "../../atom/h1/H1";
 export default function LatestProducts({title, data}) {
     const { loading, error } = useSelector((store) => store.product);
     const navigate = useNavigate(
         
     )
-    if (loading) return <h1>loading...</h1>
-    if (error === "Network Error") return navigate('/d')
-    if (error === "Request failed with status code 404") return navigate('/f')
+    if (loading) return <H1>loading...</H1>
+    if (error) return <H1>{error}</H1>
     return (
         <div className="flex items-center justify-center w-full">
             <CartProductf data={data} title={title}/>

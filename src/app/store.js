@@ -6,7 +6,6 @@ const store = configureStore({
     reducer:{
         product : productSlice,
         shopingcart : cartSlice,
-
     },
     middleware:(getDefaultMiddleWare)=>getDefaultMiddleWare().concat(logger)
 })

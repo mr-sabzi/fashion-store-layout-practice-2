@@ -9,7 +9,6 @@ import { addcart } from "../../../../features/shopingcart/cartSlice";
 import store from "../../../../app/store";
 export default function CartProductLast({ data , title}) {
     const dispatch = useDispatch()
-
     return (
         <div className="w-[78.33%] flex flex-col gap-4 ">
             <div className="w-full flex items-center justify-between p-[10px]">
