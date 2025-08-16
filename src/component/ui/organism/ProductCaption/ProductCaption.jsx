@@ -1,7 +1,12 @@
 import React from 'react'
+import { ProductCaptionLeft } from '../../molecules/ProductCaptionLeft/ProductCaptionLeft'
+import ProductCaptionRight from '../../molecules/ProductCaptionRight/ProductCaptionRight'
 
-export const ProductCaption = ({}) => {
+export const ProductCaption = ({data}) => {
   return (
-    <div>ProductCaption</div>
+      <div className='flex h-[740px] w-[100%]  justify-center pt-[50px]' >
+        <ProductCaptionLeft data={data}/>
+       <ProductCaptionRight data={data}/> 
+      </div>
   )
 }
