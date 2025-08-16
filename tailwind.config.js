@@ -18,7 +18,9 @@ export default {
         "khakestary": "#282828",
         "white1/4": "#FFFFFF40",
         "whit2/3": "#FFFFFFB2",
-        "bluec1": "#1E44C9"
+        "bluec1": "#1E44C9",
+
+
       },
       fontFamily: {
         'vazir': ["vazir"],
