@@ -9,17 +9,20 @@ const cartSlice = createSlice({
     initialState,
     reducers: {
         addcart: (state, action) => {
-            const inventory = state.cart.find((item) => {
-                item.id === action.payload.id
-            })
+            const inventory = state.cart.find((item) => item.id === action.payload.id)
+            console.log(inventory);
+            
             if (inventory) {
-                inventory.qyn += 1
+                inventory.qyn += 1;
+                console.log(1);
+                
             } else {
                 state.cart.push({...action.payload, qyn:1})
+                console.log(2);
+                
             }
-            console.log(action.payload);
-            
             console.log(state.cart);
+            console.log(action.payload);
         },
         removecart: (state, action) => {
             state.cart = state.filter((item) => item.id !== action.payload)

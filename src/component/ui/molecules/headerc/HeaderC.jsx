@@ -5,7 +5,7 @@ import Li from "../../atom/li/Li";
 import Span from "../../atom/span/Span";
 import Button from "../../atom/button/Button"
 export default function HeaderC() {
-    
+
     return (
         <div className="w-[90%] flex justify-between flex-row-reverse">
             <div className="flex items-center gap-[55px]">
@@ -18,10 +18,14 @@ export default function HeaderC() {
                 <Icon name="logo" />
             </div>
             <div className="flex items-center gap-[20px]">
-                <div className="relative">
-                    <Icon name="cart" />
-                    <Span classname="px-[8px] bg-yellowc rounded-full absolute top-[-10px] right-[-10px]">0</Span>
-                </div>
+
+
+                <Link to="/shoppingcart">
+                    <div className="relative">
+                        <Icon name="cart" />
+                        <Span classname="px-[8px] bg-yellowc rounded-full absolute top-[-10px] right-[-10px]">0</Span>
+                    </div>
+                </Link>
                 <div>
                     <Link to="/signup">
                         <Button classname="w-[212px] flex gap-[5px] font-semiboldtext-black justify-center border border-yellowc rounded-[10px] p-[10px]">
