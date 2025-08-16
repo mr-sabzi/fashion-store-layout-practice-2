@@ -7,6 +7,7 @@ import SignUp from "./pages/SignUp"
 import ProductDeatails from "./pages/ProductDeatails"
 import ProductPage from "./pages/ProductPage"
 import ShoppingCart from "./pages/shoppingCart"
+import { SearchPage } from "./pages/SearchPage"
 
 
 
@@ -22,9 +23,12 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="*" element={<NotFound />} />
-
+        <Route path="/search" element={<SearchPage/>} />
         </Routes>
       </Layout>
     </BrowserRouter>
   )
 }
+
+
+
