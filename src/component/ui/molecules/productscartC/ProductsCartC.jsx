@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux'
 
 function ProductsCartC() {
     const dispatch = useDispatch()
-  const store = useSelector((store) => store.shopingcart.cart)
+    const store = useSelector((store) => store.shopingcart.cart)
     return (
         <>
             {store.length ? (
@@ -45,8 +45,8 @@ function ProductsCartC() {
                                     <Icon name="removeproductofcart" />
                                 </Button>
                                 <div className='flex flex-col gap-1'>
-                                    <P classname='font-BYekan text-yellowc font-normal text-[18px]'>${item.price-(item.price * item.discountPercentage / 100).toFixed(3)}</P>
-                                    <P classname='font-BYekan line-through text-[#00000099] font-normal text-[18px]'>${item.price}</P>
+                                    <P classname='font-BYekan text-yellowc font-normal text-[18px]'>${(item.price * item.qyn - (item.price * item.qyn * item.discountPercentage / 100)).toFixed(3)}</P>
+                                    <P classname='font-BYekan line-through text-[#00000099] font-normal text-[18px]'>${item.price * item.qyn}</P>
                                 </div>
                             </div>
                         </div>
