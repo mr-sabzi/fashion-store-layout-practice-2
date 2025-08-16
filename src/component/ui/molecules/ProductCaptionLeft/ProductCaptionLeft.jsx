@@ -19,14 +19,14 @@ export const ProductCaptionLeft = ({ data }) => {
 
   const [tabcolor, settabcolor] = useState(Colors[0]);
   const [tabsize, settabsize] = useState(Sizes[0]);
-    const [count, setcount] = useState(1); 
+  const [count, setcount] = useState(1);
 
   const handleAddToCart = () => {
     dispatch(
       addcart({
         ...data.data,
         color: tabcolor,
-          qyn: count,  
+        qyn: count,
       })
     );
   };
@@ -38,28 +38,28 @@ export const ProductCaptionLeft = ({ data }) => {
     <>
       {data && (
         <div className="w-[40%] h-[100%]">
-          <H1 classname="text-[28px] font-bold">{data.data.title}</H1>
-
-          <Span className="text-gray-500 text-sm">
-            (از {data.data.minimumOrderQuantity} نظر)
-          </Span>
-
-          <div className="flex mt-1">
-            {[...Array(totalStars)].map((_, i) => (
-              <span key={i} className="text-yellow-400 text-lg">
-                {i < rating ? "★" : "☆"}
-              </span>
-            ))}
+          <H1 classname="text-[35px] font-bold">{data.data.title}</H1>
+          <div className="flex justify-between w-[21%] items-center">
+            <div className="flex mt-1">
+              {[...Array(totalStars)].map((_, i) => (
+                <span key={i} className="text-yellow-400 text-lg">
+                  {i < rating ? "★" : "☆"}
+                </span>
+              ))}
+            </div>
+            <Span classname=" text-[12px]">
+              (از {data.data.minimumOrderQuantity} نظر)
+            </Span>
           </div>
 
-          <P classname="mt-5 text-xl font-semibold ">
+          <P classname="mt-4 text-[40px] font-semibold ">
             {data.data.price} تومان
           </P>
 
           <P classname="mt-5">
             رنگ کفش: <span className="font-bold">{tabcolor.name}</span>
           </P>
-          <div className="mt-2 flex gap-3">
+          <div className="mt-3 flex gap-3">
             {Colors.map((item) => (
               <div
                 onClick={() => settabcolor(item)}
@@ -78,7 +78,7 @@ export const ProductCaptionLeft = ({ data }) => {
           <P classname="mt-5">
             سایز کفش: <span className="font-bold">{tabsize}</span>
           </P>
-          <div className="mt-2 flex gap-2">
+          <div className="mt-3 flex gap-2">
             {Sizes.map((item) => (
               <button
                 onClick={() => settabsize(item)}
@@ -92,28 +92,29 @@ export const ProductCaptionLeft = ({ data }) => {
               </button>
             ))}
           </div>
-
-          <button
-            onClick={handleAddToCart}
-            className="mt-6 bg-yellow-400 px-6 py-2 rounded font-bold hover:bg-yellow-500 text-white flex justify-between w-[40%] items-center"
-          >
-            افزودن به سبد خرید <Icon name="addcart2" />
-          </button>
-
-          <div className="mt-6 flex items-center gap-3">
+          <div className="flex  items-end  gap-4">
             <button
-              onClick={() => setcount((a) => Math.max(1, a - 1))}
-              className="px-3 py-1 border rounded bg-gray-200 hover:bg-gray-300"
+              onClick={handleAddToCart}
+              className="mt-10 bg-yellow-400 h-[45px]  px-6 py-1 rounded  font-bold hover:bg-yellow-500 text-white flex justify-between w-[40%] items-center"
             >
-              –
+              افزودن به سبد خرید <Icon name="addcart2" />
             </button>
-            <span className="font-bold text-lg">{count}</span>
-            <button
-              onClick={() => setcount((a) => a + 1)}
-              className="px-3 py-1 border rounded bg-gray-200 hover:bg-gray-300"
-            >
-              +
-            </button>
+
+            <div className="mt-6 flex items-center h-[45px]  w-[20%] rounded border-[#00000080] border justify-between">
+              <button
+                onClick={() => setcount((a) => Math.max(1, a - 1))}
+                className="w-[29%] h-[100%] border-r border-[#00000080]  hover:bg-gray-300"
+              >
+                –
+              </button>
+              <span className="font-bold text-lg">{count}</span>
+              <button
+                onClick={() => setcount((a) => a + 1)}
+                className="w-[29%] h-[100%]  border-l border-[#00000080] hover:bg-gray-300"
+              >
+                +
+              </button>
+            </div>
           </div>
         </div>
       )}
