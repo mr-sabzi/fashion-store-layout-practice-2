@@ -38,16 +38,16 @@ export const ProductCaptionLeft = ({ data }) => {
     <>
       {data && (
         <div className="w-[40%] h-[100%]">
-          <H1 classname="text-[35px] font-bold">{data.data.title}</H1>
-          <div className="flex justify-between w-[21%] items-center">
-            <div className="flex mt-1">
+          <H1 classname="text-[35px] font-bold ">{data.data.title}</H1>
+          <div className="flex justify-between mt-4 w-[31%] items-center">
+            <div className="flex mt-1 justify-between w-[68%] ">
               {[...Array(totalStars)].map((_, i) => (
-                <span key={i} className="text-yellow-400 text-lg">
-                  {i < rating ? "★" : "☆"}
+                <span key={i} className="text-yellow-400 text-lg ">
+                  {i < rating ? (<Icon name="starP"/>) : (<Icon name="starK"/>) }
                 </span>
               ))}
             </div>
-            <Span classname=" text-[12px]">
+            <Span classname=" text-[14px] text-[#000000BF]">
               (از {data.data.minimumOrderQuantity} نظر)
             </Span>
           </div>
@@ -56,8 +56,8 @@ export const ProductCaptionLeft = ({ data }) => {
             {data.data.price} تومان
           </P>
 
-          <P classname="mt-5">
-            رنگ کفش: <span className="font-bold">{tabcolor.name}</span>
+          <P classname="mt-5 text-[20px]">
+            رنگ کفش: <span >{tabcolor.name}</span>
           </P>
           <div className="mt-3 flex gap-3">
             {Colors.map((item) => (
@@ -75,14 +75,14 @@ export const ProductCaptionLeft = ({ data }) => {
             ))}
           </div>
 
-          <P classname="mt-5">
-            سایز کفش: <span className="font-bold">{tabsize}</span>
+          <P classname="mt-5  text-[20px]" >
+            سایز کفش: <span >{tabsize}</span>
           </P>
           <div className="mt-3 flex gap-2">
             {Sizes.map((item) => (
               <button
                 onClick={() => settabsize(item)}
-                className={`px-3 py-1 border rounded ${
+                className={`px-4 py-3 border rounded ${
                   tabsize === item
                     ? "bg-yellow-400 text-white "
                     : "bg-white border-black"
@@ -95,12 +95,12 @@ export const ProductCaptionLeft = ({ data }) => {
           <div className="flex  items-end  gap-4">
             <button
               onClick={handleAddToCart}
-              className="mt-10 bg-yellow-400 h-[45px]  px-6 py-1 rounded  font-bold hover:bg-yellow-500 text-white flex justify-between w-[40%] items-center"
+              className="mt-16  bg-yellow-400 h-[60px]  px-6  rounded  font-bold hover:bg-yellow-500 text-white flex justify-between w-[40%] items-center"
             >
               افزودن به سبد خرید <Icon name="addcart2" />
             </button>
 
-            <div className="mt-6 flex items-center h-[45px]  w-[20%] rounded border-[#00000080] border justify-between">
+            <div className="mt-6 flex items-center h-[60px]  w-[20%] rounded border-[#00000080] border justify-between">
               <button
                 onClick={() => setcount((a) => Math.max(1, a - 1))}
                 className="w-[29%] h-[100%] border-r border-[#00000080]  hover:bg-gray-300"

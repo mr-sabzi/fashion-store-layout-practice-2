@@ -4,7 +4,7 @@ import ProductCaptionRight from '../../molecules/ProductCaptionRight/ProductCapt
 
 export const ProductCaption = ({data}) => {
   return (
-      <div className='flex h-[470px] w-[100%]  justify-center pt-[50px]' >
+      <div className='flex h-[600px] w-[100%]  justify-center pt-[50px]' >
         <ProductCaptionLeft data={data}/>
        <ProductCaptionRight data={data}/> 
       </div>
