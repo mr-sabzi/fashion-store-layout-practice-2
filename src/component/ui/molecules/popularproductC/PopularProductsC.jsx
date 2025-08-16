@@ -31,5 +31,5 @@ export default function PopularProductsC({ data }) {
             })
             }
         </div>
-    )
+    );
 }

@@ -5,7 +5,7 @@ import { api } from "../services/api";
 
 export default function ProductDetails() {
   const { id } = useParams();
-  const [product, setProduct] = useState(null);
+  const [product, setProduct] = useState();
 
   useEffect(() => {
     api.get(`/products/${id}`)

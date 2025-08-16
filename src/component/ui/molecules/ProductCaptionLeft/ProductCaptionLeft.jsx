@@ -1,29 +1,120 @@
-import React from "react";
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addcart } from "../../../../features/shopingcart/cartSlice";
 import H1 from "../../atom/h1/H1";
 import Span from "../../atom/span/Span";
 import P from "../../atom/p/P";
-const colors =[
-  {color:"#ff0000"},
-    {color:"blue"},
-      {color:"yelow"},
-        {color:"green"},
-]
+import Icon from "../../atom/icon/Icon";
+
+const Colors = [
+  { code: "#041454", name: "آبی مشکی" },
+  { code: "#4d040c", name: "قرمز مشکی" },
+  { code: "#000000", name: "مشکی" },
+  { code: "#525151", name: "نقره ای" },
+];
+const Sizes = [41, 40, 39, 38];
+
 export const ProductCaptionLeft = ({ data }) => {
-  console.log(data);
+  const dispatch = useDispatch();
+
+  const [tabcolor, settabcolor] = useState(Colors[0]);
+  const [tabsize, settabsize] = useState(Sizes[0]);
+  const [count, setcount] = useState(1);
+
+  const handleAddToCart = () => {
+    dispatch(
+      addcart({
+        ...data.data,
+        color: tabcolor,
+        qyn: count,
+      })
+    );
+  };
+
+  const rating = Math.round(data?.data?.rating || 4);
+  const totalStars = 5;
 
   return (
     <>
       {data && (
-        <div className="w-[40%] h-[100%] bg-red-400 ">
-          <H1 classname="text-[50px] ">{data.data.title}</H1>
-          <Span >(از {data.data.minimumOrderQuantity} نظر)</Span><Span>star</Span>
-          <P classname="mt-[25px]"> {data.data.price} تومان </P>
-          
-          <P>رنگ کفش: آبی مشکی</P>
-          <div>
+        <div className="w-[40%] h-[100%]">
+          <H1 classname="text-[35px] font-bold ">{data.data.title}</H1>
+          <div className="flex justify-between mt-4 w-[31%] items-center">
+            <div className="flex mt-1 justify-between w-[68%] ">
+              {[...Array(totalStars)].map((_, i) => (
+                <span key={i} className="text-yellow-400 text-lg ">
+                  {i < rating ? (<Icon name="starP"/>) : (<Icon name="starK"/>) }
+                </span>
+              ))}
+            </div>
+            <Span classname=" text-[14px] text-[#000000BF]">
+              (از {data.data.minimumOrderQuantity} نظر)
+            </Span>
+          </div>
 
-              <div className={`bg-[${data.color}] w-[15px] h-[15px]`}></div>
+          <P classname="mt-4 text-[40px] font-semibold ">
+            {data.data.price} تومان
+          </P>
 
+          <P classname="mt-5 text-[20px]">
+            رنگ کفش: <span >{tabcolor.name}</span>
+          </P>
+          <div className="mt-3 flex gap-3">
+            {Colors.map((item) => (
+              <div
+                onClick={() => settabcolor(item)}
+                className="w-[30px] h-[30px] rounded-full cursor-pointer  flex items-center justify-center relative "
+                style={{ backgroundColor: item.code }}
+              >
+                {tabcolor.code === item.code && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <Icon name="TIK" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <P classname="mt-5  text-[20px]" >
+            سایز کفش: <span >{tabsize}</span>
+          </P>
+          <div className="mt-3 flex gap-2">
+            {Sizes.map((item) => (
+              <button
+                onClick={() => settabsize(item)}
+                className={`px-4 py-3 border rounded ${
+                  tabsize === item
+                    ? "bg-yellow-400 text-white "
+                    : "bg-white border-black"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <div className="flex  items-end  gap-4">
+            <button
+              onClick={handleAddToCart}
+              className="mt-16  bg-yellow-400 h-[60px]  px-6  rounded  font-bold hover:bg-yellow-500 text-white flex justify-between w-[40%] items-center"
+            >
+              افزودن به سبد خرید <Icon name="addcart2" />
+            </button>
+
+            <div className="mt-6 flex items-center h-[60px]  w-[20%] rounded border-[#00000080] border justify-between">
+              <button
+                onClick={() => setcount((a) => Math.max(1, a - 1))}
+                className="w-[29%] h-[100%] border-r border-[#00000080]  hover:bg-gray-300"
+              >
+                –
+              </button>
+              <span className="font-bold text-lg">{count}</span>
+              <button
+                onClick={() => setcount((a) => a + 1)}
+                className="w-[29%] h-[100%]  border-l border-[#00000080] hover:bg-gray-300"
+              >
+                +
+              </button>
+            </div>
           </div>
         </div>
       )}
