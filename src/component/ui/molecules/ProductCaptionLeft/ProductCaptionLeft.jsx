@@ -57,7 +57,7 @@ export const ProductCaptionLeft = ({ data }) => {
           </P>
 
           <P classname="mt-5 text-[20px]">
-            رنگ کفش: <span >{tabcolor.name}</span>
+            رنگ : <span >{tabcolor.name}</span>
           </P>
           <div className="mt-3 flex gap-3">
             {Colors.map((item) => (
@@ -76,7 +76,7 @@ export const ProductCaptionLeft = ({ data }) => {
           </div>
 
           <P classname="mt-5  text-[20px]" >
-            سایز کفش: <span >{tabsize}</span>
+            سایز : <span >{tabsize}</span>
           </P>
           <div className="mt-3 flex gap-2">
             {Sizes.map((item) => (
