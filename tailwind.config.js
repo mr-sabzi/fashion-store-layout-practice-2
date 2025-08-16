@@ -10,6 +10,7 @@ export default {
         'boxshadow1': '0 2px 33.5px 0 #00000040',
         'shadow2': '0 10px 32px 0 #00000040',
         'shadow3': '0 0 10px 0 #00000033',
+        'shadow4': '0 0 10px 0 #000',
       },
       colors: {
         "yellowc": "#F0C400",
@@ -23,14 +24,23 @@ export default {
         'vazir': ["vazir"],
         'yekan': ['yekan'],
         'Iraniansans': ['Iraniansans'],
-        'Inter' : ['Inter']
+        'Inter' : ['Inter'],
+        'BYekan':['BYekan'],
+        'BSinaBold': ['BSinaBold'],
+        'BYagutBold': ['BYagutBold'],
+        'MjBeirutLight' : ['MjBeirutLight'],
 
       },
       backgroundImage: {
         'hero-baner': "url('src/assets/images/herobaner.png')",
+        'categoryimgfight' : "url('src/assets/images/Rectangle40.png')",
+        'categoryimgpants' : "url('src/assets/images/Rectangle38.png')",
+        'categoryimgbuilding' : "url('src/assets/images/Rectangle39.png')",
       },
 
     },
   },
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/line-clamp'),
+  ],
 }
