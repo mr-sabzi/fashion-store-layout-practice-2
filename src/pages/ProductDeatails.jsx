@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { ProductCaption } from "../component/ui/organism/ProductCaption";
+import { ProductCaption } from "../component/ui/organism/ProductCaption/ProductCaption";
 
 export default function ProductDetails() {
   const { id } = useParams();
