@@ -7,8 +7,10 @@ import P from "../../atom/p/P";
 import Span from "../../atom/span/Span";
 import { addcart } from "../../../../features/shopingcart/cartSlice";
 import store from "../../../../app/store";
+import { Link } from "react-router-dom";
 export default function CartProductLast({ data , title}) {
     const dispatch = useDispatch()
+    
     return (
         <div className="w-[78.33%] flex flex-col gap-4 ">
             <div className="w-full flex items-center justify-between p-[10px]">
@@ -17,13 +19,14 @@ export default function CartProductLast({ data , title}) {
             </div>
             <div className="flex w-full gap-4">
                 {data.map((item, index) => (
+                              
                     <div key={index} className="whitespace-nowrap h-[280px] w-[253px] justify-between flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4">
-                        <Img classname="h-[170px]" src={item.thumbnail} />
+                      <Link key={item.id} to={`/product/${item.id}`} className="w-[100%] h-[100%]"><Img classname="h-[170px]" src={item.thumbnail} />
                         <P classname={`whitespace-nowrap ${item.title.length > 20 && "animate-scroll"}`}>{item.title}</P>
                         <div className="flex justify-between">
                             <Span>${item.price}</Span>
                             <Button onclick={() => dispatch(addcart(item))}><Icon name="addcart" /></Button>
-                        </div>
+                        </div></Link>  
                     </div>
                 ))}
             </div>
