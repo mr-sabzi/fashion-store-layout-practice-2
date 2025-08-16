@@ -5,8 +5,10 @@ import Login from "./pages/Login"
 import NotFound from "./pages/NotFound"
 import SignUp from "./pages/SignUp"
 import ProductDeatails from "./pages/ProductDeatails"
-import Product from "./pages/Product"
+import ProductPage from "./pages/ProductPage"
 import ShoppingCart from "./pages/shoppingCart"
+import { SearchPage } from "./pages/SearchPage"
+
 
 
 export default function App() {
@@ -15,15 +17,18 @@ export default function App() {
       <Layout>
         <Routes>
           <Route index element={<HomePage />} />
-          <Route path="/product" element={<Product />} />
-          <Route path="/product:id" element={<ProductDeatails />} />
+          <Route path="/product" element={<ProductPage />} />
+          <Route path="/product/:id" element={<ProductDeatails />} />
           <Route path="/shoppingcart" element={<ShoppingCart />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
-          {/* <Route path="*" element={<NotFound />} /> */}
-          <Route path="/f" element={<NotFound />} />
+          <Route path="*" element={<NotFound />} />
+        <Route path="/search" element={<SearchPage/>} />
         </Routes>
       </Layout>
     </BrowserRouter>
   )
 }
+
+
+
