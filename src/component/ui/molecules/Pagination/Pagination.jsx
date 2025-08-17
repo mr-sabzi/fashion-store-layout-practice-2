@@ -7,7 +7,7 @@ export const Pagination = ({ totalPosts, postsPerPage, currentPage, setcurrentPa
   }
 
   return (
-    <div className="flex gap-2 mt-5">
+    <div className="flex gap-2 mt-5 mb-8">
       {pages.map((page) => (
         <button
           key={page}

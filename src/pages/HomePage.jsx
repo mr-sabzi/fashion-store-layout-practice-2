@@ -9,6 +9,7 @@ import SliderTopDiscount from "../component/ui/organism/slidertopdiscount/Slider
 import TravelCategory from "../component/ui/organism/Travelcategory/TravelCategory";
 import Category2 from "../component/ui/organism/category2/Category2";
 import PapulerBrand from "../component/ui/organism/papulerbrand/PapulerBrand";
+import Icon from "../component/ui/atom/icon/Icon";
 export default function HomePage() {
     const dispatch = useDispatch()
     useEffect(() => {

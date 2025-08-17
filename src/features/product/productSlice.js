@@ -5,9 +5,14 @@ const initialState = {
     loading: false,
     product: [],
     error: false,
+
     loadingDeatails: false,
     errorDeatails: false,
-    productDeatails: {}
+    productDeatails: {},
+
+    loadingsmilarDeatails: false,
+    errorsmilarDeatails: false,
+    productsmilarDeatails: []
 }
 
 export const fetchProducts = createAsyncThunk('products/fetchProducts', async () => {
@@ -19,7 +24,14 @@ export const fetchProducts = createAsyncThunk('products/fetchProducts', async ()
 export const fetchProductsDeatails = createAsyncThunk('products/fetchProductsDeatails', async (id) => {
     const res = await api.get(`/products/${id}`)
     console.log(res);
-    return res
+    return res.data
+    
+})
+
+export const fetchsmilarProductsDeatails = createAsyncThunk('products/fetchSmilarProductsDeatails', async (category) => {
+    const res = await api.get(`/products/category/${category}`)
+    console.log(res);
+    return res.data.products;
     
 })
 console.log(fetchProductsDeatails);
@@ -47,7 +59,7 @@ const productSlice = createSlice({
 
             .addCase(fetchProductsDeatails.pending, (state) => {
                 state.loadingDeatails = true;
-                state.productDeatails = []
+                state.productDeatails = {}
                 state.errorDeatails = false;
             })
             .addCase(fetchProductsDeatails.fulfilled, (state, action) => {
@@ -57,8 +69,25 @@ const productSlice = createSlice({
             })
             .addCase(fetchProductsDeatails.rejected, (state, action) => {
                 state.loadingDeatails = false;
-                state.productDeatails = "fetchProductsDeatails"
-                state.errorDeatails = true;
+                state.productDeatails = {}
+                state.errorDeatails = action.payload || action.error.message || "خطای نامعلوم";
+            })
+
+
+            .addCase(fetchsmilarProductsDeatails.pending, (state) => {
+                state.loadingsmilarDeatails = true;
+                state.productsmilarDeatails = [];
+                state.errorsmilarDeatails = false;
+            })
+            .addCase(fetchsmilarProductsDeatails.fulfilled, (state, action) => {
+                state.loadingsmilarDeatails = false;
+                state.productsmilarDeatails = action.payload || [];
+                state.errorsmilarDeatails = false;
+            })
+            .addCase(fetchsmilarProductsDeatails.rejected, (state, action) => {
+                state.loadingsmilarDeatails = false;
+                state.productsmilarDeatails = [];
+                state.errorsmilarDeatails = action.payload || action.error.message || "خطای نامعلوم";
             })
     }
 })

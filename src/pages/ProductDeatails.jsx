@@ -6,22 +6,31 @@ import ProductTabs from "../component/ui/molecules/ProductTabs/DataProductTabs";
 import ProductsTab from "../component/ui/organism/productstab/ProductsTab";
 import DataProductTabs from "../component/ui/molecules/ProductTabs/DataProductTabs";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProductsDeatails } from "../features/product/productSlice";
+import { fetchProductsDeatails, fetchsmilarProductsDeatails } from "../features/product/productSlice";
+import LatestProducts from "../component/ui/organism/latestproducts/LatestProducts";
 
 export default function ProductDetails() {
   const { id } = useParams();
-  const dispatch =useDispatch()
-  const [product, setProduct] = useState();
-  const {productDeatails}=useSelector((store)=>store.product)
-  console.log(productDeatails);
-  
+  const dispatch = useDispatch()
+  const { productDeatails, product, productsmilarDeatails } = useSelector((store) => store.product)
+
+
   useEffect(() => {
-    dispatch(fetchProductsDeatails(id))
+        if (id) {
+      dispatch(fetchProductsDeatails(id));
+    }
+
   }, [id]);
+    useEffect(() => {
+    if (productDeatails.category) {
+      dispatch(fetchsmilarProductsDeatails(productDeatails.category));
+    }
+  }, [id ,productDeatails.category]);
   return (
     <div>
-      <ProductCaption data={productDeatails.data} />
+      <ProductCaption data={productDeatails} />
       <ProductsTab />
+      <LatestProducts title="پیشنهاد ما " data={productsmilarDeatails.slice(0, 6)} />
 
 
     </div>

@@ -13,7 +13,7 @@ export default function DataProductTabs() {
   console.log(activeHead);
   const { productDeatails } = useSelector((store) => store.product)
   console.log(productDeatails);
-  
+
   return (
     <>
       <div className="w-full rtl">

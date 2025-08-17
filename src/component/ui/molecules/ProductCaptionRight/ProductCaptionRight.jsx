@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Img from "../../atom/img/Img";
 
 export default function ProductCaptionRight({ data }) {
-  const [image, setImage] = useState(""); 
+  const [image, setImage] = useState("");
 
 
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function ProductCaptionRight({ data }) {
         {image && <Img src={image} classname="w-full h-full border-2 rounded" />}
       </div>
 
-   
+
       <div className="w-[100%] h-[20%] flex justify-around">
         {images.map((img) => (
           <div
