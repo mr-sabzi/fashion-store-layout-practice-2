@@ -5,11 +5,12 @@ export default function ProductCaptionRight({ data }) {
   const [image, setImage] = useState("");
 
 
-  useEffect(() => {
-    if (data?.data?.images?.length > 0) {
-      setImage(data.data.images[0]);
-    }
-  }, [data]);
+useEffect(() => {
+  if (data?.images?.length > 0) {
+    setImage(data.images[0]);
+  }
+}, [data]);
+
 
   const images = data?.images || [];
 
