@@ -98,7 +98,7 @@ export const ProductCaptionLeft = ({ data = {} }) => {
           <div className="flex items-end gap-4">
             <button
               onClick={handleAddToCart}
-              className="mt-16 bg-yellow-400  px-6 py-[10px]  rounded font-vazir text-[26px] font-medium hover:bg-yellow-500 text-white flex justify-end w-[40%] items-center"
+              className="mt-16 bg-yellow-400  px-6 py-[15px] gap-[10px] rounded font-vazir text-[21px] font-medium hover:bg-yellow-500 text-white flex justify-end w-[40%] items-center"
             >
               افزودن به سبد خرید <Icon name="addcart2" />
             </button>

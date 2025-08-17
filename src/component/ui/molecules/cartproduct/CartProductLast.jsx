@@ -16,16 +16,18 @@ export default function CartProductLast({ data , title}) {
                 <Button classname="font-vazir text-[#000000CC] font-normal text-[20px]" >بیشتر</Button>
                 <H1 classname="font-vazir text-[34px] text-[#000000E5] font-medium">{title} </H1>
             </div>
-            <div className="flex w-full gap-4">
+            <div className="flex w-full justify-center gap-4">
                 {data.map((item, index) => (
                               
-                    <div key={index} className="whitespace-nowrap h-[280px] w-[253px] justify-between flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4">
-                      <Link key={item.id} to={`/product/${item.id}`} className="w-[100%] flex flex-col justify-between h-[100%]"><Img classname="h-[170px]" src={item.thumbnail} />
+                    <div key={index} className="whitespace-nowrap h-[280px] w-[185px] justify-between flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4">
+                      <Link key={item.id} to={`/product/${item.id}`} className="w-[100%] flex flex-col justify-between h-[100%]">
+                      <Img classname="h-[170px]" src={item.thumbnail} />
                         <P classname={`whitespace-nowrap ${item.title.length > 20 && "animate-scroll"}`}>{item.title}</P>
                         <div className="flex justify-between">
                             <Span>${item.price}</Span>
                             <Button onclick={() => dispatch(addcart(item))}><Icon name="addcart" /></Button>
-                        </div></Link>  
+                        </div>
+                        </Link>  
                     </div>
                 ))}
             </div>

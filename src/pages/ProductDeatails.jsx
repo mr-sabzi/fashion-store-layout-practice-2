@@ -8,11 +8,12 @@ import DataProductTabs from "../component/ui/molecules/ProductTabs/DataProductTa
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProductsDeatails, fetchsmilarProductsDeatails } from "../features/product/productSlice";
 import LatestProducts from "../component/ui/organism/latestproducts/LatestProducts";
+import SmilarProduct from "../component/ui/organism/SmilarProooduct/SmilarProduct";
 
 export default function ProductDetails() {
   const { id } = useParams();
   const dispatch = useDispatch()
-  const { productDeatails, product, productsmilarDeatails } = useSelector((store) => store.product)
+  const { productDeatails, productsmilarDeatails } = useSelector((store) => store.product)
 
 
   useEffect(() => {
@@ -30,8 +31,7 @@ export default function ProductDetails() {
     <div>
       <ProductCaption data={productDeatails} />
       <ProductsTab />
-      <LatestProducts title="پیشنهاد ما " data={productsmilarDeatails.slice(0, 6)} />
-
+      <SmilarProduct title="پیشنهاد ما " data={productsmilarDeatails?.slice(0, 6) || []} />
 
     </div>
   );
