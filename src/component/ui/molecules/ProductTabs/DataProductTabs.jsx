@@ -20,8 +20,8 @@ export default function DataProductTabs() {
 
         {activeHead == "des" && (
           <div className="w-full h-full">
-            <H2 classname="font-bold text-[32px]">{productDeatails?.data?.title}</H2>
-            <P classname="text-[32px]">{productDeatails?.data?.description}</P>
+            <H2 classname="font-bold text-[32px]">{productDeatails?.title}</H2>
+            <P classname="text-[32px]">{productDeatails?.description}</P>
           </div>
         )}
         {activeHead === "items" && <P>a</P>}
