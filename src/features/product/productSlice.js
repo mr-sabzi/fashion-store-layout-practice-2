@@ -17,10 +17,10 @@ export const fetchProducts = createAsyncThunk('products/fetchProducts', async ()
 })
 
 export const fetchProductsDeatails = createAsyncThunk('products/fetchProductsDeatails', async (id) => {
-    const res = await api.get(`/products/1`)
+    const res = await api.get(`/products/${id}`)
     console.log(res);
-    return res.data
-
+    return res
+    
 })
 console.log(fetchProductsDeatails);
 
@@ -47,12 +47,12 @@ const productSlice = createSlice({
 
             .addCase(fetchProductsDeatails.pending, (state) => {
                 state.loadingDeatails = true;
-                state.productDeatails = "dhfhfv"
+                state.productDeatails = []
                 state.errorDeatails = false;
             })
             .addCase(fetchProductsDeatails.fulfilled, (state, action) => {
                 state.loadingDeatails = false;
-                state.productDeatails = "fetchProductsDeatails"
+                state.productDeatails = action.payload
                 state.errorDeatails = false;
             })
             .addCase(fetchProductsDeatails.rejected, (state, action) => {

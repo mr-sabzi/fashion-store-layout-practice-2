@@ -5,22 +5,22 @@ import { api } from "../services/api";
 import ProductTabs from "../component/ui/molecules/ProductTabs/DataProductTabs";
 import ProductsTab from "../component/ui/organism/productstab/ProductsTab";
 import DataProductTabs from "../component/ui/molecules/ProductTabs/DataProductTabs";
-import { fetchProducts, fetchProductsDeatails } from "../features/product/productSlice";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProductsDeatails } from "../features/product/productSlice";
 
 export default function ProductDetails() {
   const { id } = useParams();
+  const dispatch =useDispatch()
   const [product, setProduct] = useState();
   const {productDeatails}=useSelector((store)=>store.product)
   console.log(productDeatails);
   
   useEffect(() => {
-    api.get(`/products/${id}`)
-      .then((data) => setProduct(data));
+    dispatch(fetchProductsDeatails(id))
   }, [id]);
   return (
     <div>
-      <ProductCaption data={product} />
+      <ProductCaption data={productDeatails.data} />
       <ProductsTab />
 
 

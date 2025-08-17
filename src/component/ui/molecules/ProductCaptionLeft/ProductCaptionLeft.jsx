@@ -14,7 +14,7 @@ const Colors = [
 ];
 const Sizes = [41, 40, 39, 38];
 
-export const ProductCaptionLeft = ({ data }) => {
+export const ProductCaptionLeft = ({ data = {} }) => {
 
   
   const dispatch = useDispatch();
@@ -34,35 +34,35 @@ export const ProductCaptionLeft = ({ data }) => {
     );
   };
 
-  const rating = Math.round(data?.data?.rating || 4);
+  const rating = Math.round(data?.rating || 4);
   const totalStars = 5;
 
   return (
     <>
       {data && (
         <div className="w-[40%] h-[100%]">
-          <H1 classname="text-[35px] font-bold ">{data.data.title}</H1>
+          <H1 classname="text-[35px] font-bold ">{data.title}</H1>
           <div className="flex justify-between mt-4 w-[31%] items-center">
             <div className="flex mt-1 justify-between w-[68%] ">
               {[...Array(totalStars)].map((_, i) => (
-                <span key={i} className="text-yellow-400 text-lg ">
+                <span key={i} className="text-lg text-yellow-400 ">
                   {i < rating ? (<Icon name="starP"/>) : (<Icon name="starK"/>) }
                 </span>
               ))}
             </div>
             <Span classname=" text-[14px] text-[#000000BF]">
-              (از {data.data.minimumOrderQuantity} نظر)
+              (از {data.minimumOrderQuantity} نظر)
             </Span>
           </div>
 
           <P classname="mt-4 text-[40px] font-semibold ">
-            {data.data.price} تومان
+            {data.price} تومان
           </P>
 
           <P classname="mt-5 text-[20px]">
             رنگ : <span >{tabcolor.name}</span>
           </P>
-          <div className="mt-3 flex gap-3">
+          <div className="flex gap-3 mt-3">
             {Colors.map((item) => (
               <div
                 onClick={() => settabcolor(item)}
@@ -81,7 +81,7 @@ export const ProductCaptionLeft = ({ data }) => {
           <P classname="mt-5  text-[20px]" >
             سایز : <span >{tabsize}</span>
           </P>
-          <div className="mt-3 flex gap-2">
+          <div className="flex gap-2 mt-3">
             {Sizes.map((item) => (
               <button
                 onClick={() => settabsize(item)}
@@ -95,7 +95,7 @@ export const ProductCaptionLeft = ({ data }) => {
               </button>
             ))}
           </div>
-          <div className="flex  items-end  gap-4">
+          <div className="flex items-end gap-4">
             <button
               onClick={handleAddToCart}
               className="mt-16  bg-yellow-400 h-[60px]  px-6  rounded  font-bold hover:bg-yellow-500 text-white flex justify-between w-[40%] items-center"
@@ -111,10 +111,10 @@ export const ProductCaptionLeft = ({ data }) => {
               >
                 –
               </button>
-              <span className="font-bold text-lg">{count}</span>
+              <span className="text-lg font-bold">{count}</span>
               <button
                 onClick={() => setcount((a) => a + 1)} 
-                  disabled={count == data.data.stock}
+                  disabled={count == data.stock}
                 className="w-[29%] h-[100%]  border-l border-[#00000080] hover:bg-gray-300"
               >
                 +

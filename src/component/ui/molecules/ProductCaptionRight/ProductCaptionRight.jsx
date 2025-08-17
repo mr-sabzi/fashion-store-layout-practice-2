@@ -11,7 +11,7 @@ export default function ProductCaptionRight({ data }) {
     }
   }, [data]);
 
-  const images = data?.data?.images || [];
+  const images = data?.images || [];
 
   return (
     <div className="w-[40%] h-[100%] flex flex-col justify-between">
