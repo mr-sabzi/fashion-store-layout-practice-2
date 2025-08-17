@@ -25,9 +25,9 @@ export default function DataProductTabs() {
   return (
     <div className="w-full rtl">
       {activeHead == "des" && (
-        <div className="w-full h-full">
+        <div className="w-full h-full text-left mt-7">
           <H2 classname="font-bold text-[32px]">{productDeatails?.title}</H2>
-          <P classname="text-[32px]">{productDeatails?.description}</P>
+          <P classname="text-[28px]">{productDeatails?.description}</P>
         </div>
       )}
 
@@ -36,8 +36,8 @@ export default function DataProductTabs() {
           <tbody>
             {ArryItems.map((item) => (
               <tr className="border-b ">
-                <td className="p-2 font-bold text-[22px] py-5 flex items-center ">{item.name}</td>
-                <td className="p-2 w-[70%] py-5">
+                <td className="p-2 font-bold text-[22px] py-3 flex items-center ">{item.name}</td>
+                <td className="p-2 w-[70%] py-3">
                   {no(productDeatails?.[item.key])}
                 </td>
               </tr>
@@ -46,7 +46,7 @@ export default function DataProductTabs() {
         </table>
       )}
 
-      {activeHead === "reviews" && <P>a</P>}
+      {activeHead === "rewies" && <P>test</P>}
     </div>
   );
 }
