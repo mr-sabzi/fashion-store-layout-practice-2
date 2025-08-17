@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from 'react-redux'
 function ProductsCartC() {
     const dispatch = useDispatch()
     const store = useSelector((store) => store.shopingcart.cart)
+    
     return (
         <>
             {store.length ? (
@@ -22,8 +23,9 @@ function ProductsCartC() {
                                 <div className='flex flex-col items-end gap-3'>
                                     <Span>{item.title}</Span>
                                     <div className='flex items-center gap-4'>
-                                        <Span>blue</Span>
-                                        <div className={`bg-${item.color} rounded-full w-[15px] h-[15px]`}></div>
+                                        <Span>{item.color.name}</Span>
+                                        <div className={`bg-[] rounded-full w-[15px] h-[15px]`} style={{background:`${item?.color?.code}`}}></div>
+                                        
                                     </div>
                                 </div>
                             </div>
