@@ -4,6 +4,7 @@ import P from "../../atom/p/P";
 import { useActiveTab } from "../../../../context/activetabproductdeatails/ActiveTabProductDeatails";
 import Icon from "../../atom/icon/Icon";
 import Span from "../../atom/span/Span";
+import StarsReveiwe from "../../molecules/starsreveiwe/StarsReveiwe"
 
 export default function DataProductTabs() {
   const { activeHead } = useActiveTab();
@@ -25,7 +26,8 @@ export default function DataProductTabs() {
   ];
 
   return (
-    <div className="w-full rtl">
+    
+    <div className="w-full rtl border-dashed border-b-2 pb-20">
       {activeHead == "des" && (
         <div className="w-full h-full text-left mt-7">
           <H2 classname="font-bold text-[32px]">{productDeatails?.title}</H2>
@@ -102,7 +104,9 @@ export default function DataProductTabs() {
             })}
           </div>
 
-          <div className="w-[40%] h-full ">stars</div>
+          <div className="w-[40%] h-full ">  
+              <StarsReveiwe reviews={productDeatails?.reviews} />
+              </div>
         </div>
       )}
     </div>
