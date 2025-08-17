@@ -7,7 +7,7 @@ import H2 from "../../atom/h2/H2";
 
 export default function ProductTabs({ data }) {
   const [activeHead, setactiveHead] = useState("des");
-  console.log(data);
+
   
 
   return (
