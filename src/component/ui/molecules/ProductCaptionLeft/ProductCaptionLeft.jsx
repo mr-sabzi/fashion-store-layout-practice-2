@@ -15,6 +15,8 @@ const Colors = [
 const Sizes = [41, 40, 39, 38];
 
 export const ProductCaptionLeft = ({ data }) => {
+
+  
   const dispatch = useDispatch();
 
   const [tabcolor, settabcolor] = useState(Colors[0]);
@@ -27,6 +29,7 @@ export const ProductCaptionLeft = ({ data }) => {
         ...data.data,
         color: tabcolor,
         qyn: count,
+
       })
     );
   };
@@ -102,14 +105,16 @@ export const ProductCaptionLeft = ({ data }) => {
 
             <div className="mt-6 flex items-center h-[60px]  w-[20%] rounded border-[#00000080] border justify-between">
               <button
-                onClick={() => setcount((a) => Math.max(1, a - 1))}
+                onClick={() => setcount((a) => ( a - 1))}
+                disabled={count == 1}
                 className="w-[29%] h-[100%] border-r border-[#00000080]  hover:bg-gray-300"
               >
                 –
               </button>
               <span className="font-bold text-lg">{count}</span>
               <button
-                onClick={() => setcount((a) => a + 1)}
+                onClick={() => setcount((a) => a + 1)} 
+                  disabled={count == data.data.stock}
                 className="w-[29%] h-[100%]  border-l border-[#00000080] hover:bg-gray-300"
               >
                 +
