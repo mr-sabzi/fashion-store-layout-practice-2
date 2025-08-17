@@ -17,8 +17,8 @@ useEffect(() => {
   return (
     <div className="w-[40%] h-[100%] flex flex-col justify-between">
 
-      <div className="w-[100%] h-[75%] shadow-shadow3">
-        {image && <Img src={image} classname="w-full h-full border-2 rounded" />}
+      <div className="w-[100%] h-[75%] shadow-shadow3 flex justify-center">
+        {image && <Img src={image} classname=" h-full " />}
       </div>
 
 
@@ -26,7 +26,7 @@ useEffect(() => {
         {images.map((img) => (
           <div
 
-            className="w-[20%] h-[100%] border-2 rounded cursor-pointer"
+            className=" h-[100%] border-2 rounded cursor-pointer"
             onClick={() => setImage(img)}
           >
             <Img src={img} classname="w-[100%] h-[100%] shadow-shadow3" />
