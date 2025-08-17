@@ -3,6 +3,7 @@ import CartProductf from "../../molecules/cartproduct/CartProductLast";
 import { useSelector } from "react-redux";
 import H1 from "../../atom/h1/H1";
 import SmilarProduct from "../../molecules/smilarproduct/SmilarProduct";
+import CartProductLast from "../../molecules/cartproduct/CartProductLast";
 export default function LatestProducts({title, data}) {
     const { loading, error } = useSelector((store) => store.product);
     const navigate = useNavigate(
@@ -12,7 +13,7 @@ export default function LatestProducts({title, data}) {
     if (error) return <H1>{error}</H1>
     return (
         <div className="flex items-center justify-center my-[60px] w-full">
-            <SmilarProduct data={data} />
+            <CartProductLast title={title} data={data}/>
         </div>
     )
 }
