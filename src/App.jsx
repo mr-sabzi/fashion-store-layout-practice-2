@@ -8,6 +8,7 @@ import ProductDeatails from "./pages/ProductDeatails"
 import ProductPage from "./pages/ProductPage"
 import ShoppingCart from "./pages/shoppingCart"
 import { SearchPage } from "./pages/SearchPage"
+import ActiveTabProductDeatails from "./context/activetabproductdeatails/ActiveTabProductDeatails"
 
 
 
@@ -15,16 +16,18 @@ export default function App() {
   return (
     <BrowserRouter>
       <Layout>
-        <Routes>
-          <Route index element={<HomePage />} />
-          <Route path="/product" element={<ProductPage />} />
-          <Route path="/product/:id" element={<ProductDeatails />} />
-          <Route path="/shoppingcart" element={<ShoppingCart />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="*" element={<NotFound />} />
-        <Route path="/search" element={<SearchPage/>} />
-        </Routes>
+        <ActiveTabProductDeatails>
+          <Routes>
+            <Route index element={<HomePage />} />
+            <Route path="/product" element={<ProductPage />} />
+            <Route path="/product/:id" element={<ProductDeatails />} />
+            <Route path="/shoppingcart" element={<ShoppingCart />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="*" element={<NotFound />} />
+            <Route path="/search" element={<SearchPage />} />
+          </Routes>
+        </ActiveTabProductDeatails>
       </Layout>
     </BrowserRouter>
   )

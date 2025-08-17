@@ -4,7 +4,10 @@ import { api } from "../../services/api";
 const initialState = {
     loading: false,
     product: [],
-    error: false
+    error: false,
+    loadingDeatails: false,
+    errorDeatails: false,
+    productDeatails: {}
 }
 
 export const fetchProducts = createAsyncThunk('products/fetchProducts', async () => {
@@ -12,6 +15,14 @@ export const fetchProducts = createAsyncThunk('products/fetchProducts', async ()
     console.log(res.data.products);
     return res.data.products
 })
+
+export const fetchProductsDeatails = createAsyncThunk('products/fetchProductsDeatails', async (id) => {
+    const res = await api.get(`/products/1`)
+    console.log(res);
+    return res.data
+
+})
+console.log(fetchProductsDeatails);
 
 const productSlice = createSlice({
     name: "products",
@@ -27,11 +38,28 @@ const productSlice = createSlice({
             state.product = action.payload;
             state.error = false;
         })
-        .addCase(fetchProducts.rejected, (state, action) => {
-            state.loading = false;
-            state.product = []
-            state.error = action.payload || action.error.message || "خطای نامعلوم";
-          });
+            .addCase(fetchProducts.rejected, (state, action) => {
+                state.loading = false;
+                state.product = []
+                state.error = action.payload || action.error.message || "خطای نامعلوم";
+            })
+
+
+            .addCase(fetchProductsDeatails.pending, (state) => {
+                state.loadingDeatails = true;
+                state.productDeatails = "dhfhfv"
+                state.errorDeatails = false;
+            })
+            .addCase(fetchProductsDeatails.fulfilled, (state, action) => {
+                state.loadingDeatails = false;
+                state.productDeatails = "fetchProductsDeatails"
+                state.errorDeatails = false;
+            })
+            .addCase(fetchProductsDeatails.rejected, (state, action) => {
+                state.loadingDeatails = false;
+                state.productDeatails = "fetchProductsDeatails"
+                state.errorDeatails = true;
+            })
     }
 })
 export default productSlice.reducer
