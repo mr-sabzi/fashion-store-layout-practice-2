@@ -1,32 +1,52 @@
-import { useState } from "react";
-import Button from "../../atom/button/Button";
-import P from "../../atom/p/P";
-import H2 from "../../atom/h2/H2";
-import ProductsTab from "../../organism/productstab/ProductsTab";
-import { useActiveTab } from "../../../../context/activetabproductdeatails/ActiveTabProductDeatails";
 import { useSelector } from "react-redux";
-
-
+import H2 from "../../atom/h2/H2";
+import P from "../../atom/p/P";
+import { useActiveTab } from "../../../../context/activetabproductdeatails/ActiveTabProductDeatails";
 
 export default function DataProductTabs() {
-  const { activeHead } = useActiveTab()
-  console.log(activeHead);
-  const { productDeatails } = useSelector((store) => store.product)
-  console.log(productDeatails);
+  const { activeHead } = useActiveTab();
+  const { productDeatails } = useSelector((store) => store.product);
+
+  const no = (value) => {
+    return value ? value : "-";
+  };
+
+  const ArryItems = [
+    { name: "نام برند", key: "brand" },
+    { name: "کاربرد", key: "category" },
+    { name: "جنس رویه", key: "jenstop" },
+    { name: "نوع كفی", key: "kafi" },
+    { name: "جنس زیره", key: "zire" },
+    { name: "وزن", key: "weight", unit: "کیلوگرم" },
+    { name: "خاصیت ضد آب", key: "water" },
+    { name: "سایر ویژگی‌ها", key: "otheroptions" },
+  ];
 
   return (
-    <>
-      <div className="w-full rtl">
+    <div className="w-full rtl">
+      {activeHead == "des" && (
+        <div className="w-full h-full">
+          <H2 classname="font-bold text-[32px]">{productDeatails?.title}</H2>
+          <P classname="text-[32px]">{productDeatails?.description}</P>
+        </div>
+      )}
 
-        {activeHead == "des" && (
-          <div className="w-full h-full">
-            <H2 classname="font-bold text-[32px]">{productDeatails?.title}</H2>
-            <P classname="text-[32px]">{productDeatails?.description}</P>
-          </div>
-        )}
-        {activeHead === "items" && <P>a</P>}
-        {activeHead === "reviews" && <P>a</P>}
-      </div>
-    </>
+      {activeHead === "items" && (
+        <table className="w-full text-right mt-6">
+          <tbody>
+            {ArryItems.map((item) => (
+              <tr className="border-b ">
+                <td className="p-2 font-bold text-[22px] py-5 flex items-center ">{item.name}</td>
+                <td className="p-2 w-[70%] py-5">
+                  {no(productDeatails?.[item.key])}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      {activeHead === "reviews" && <P>a</P>}
+    </div>
   );
 }
