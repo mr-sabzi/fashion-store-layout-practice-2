@@ -32,6 +32,7 @@ export default function HomePage() {
             <Category2 />
             <LatestProducts title="پیشنهاد ما " data={ourSuggestion} />
             <PapulerBrand />
+
         </div>
     )
 }
