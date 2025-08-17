@@ -21,7 +21,7 @@ export default function FooterC(){
                 </div>
                 
             </div>
-            <P classname="flex items-center justify-center text-[26px] font-vazir font-normal text-whit2/3">تمامی حقوق برای Ako Sport محفوظ است.</P>
+            <P classname="flex items-center justify-center text-right rtl text-[26px] font-vazir font-normal text-whit2/3">تمامی حقوق برای Ako Sport محفوظ است.</P>
         </div>
     )
 }

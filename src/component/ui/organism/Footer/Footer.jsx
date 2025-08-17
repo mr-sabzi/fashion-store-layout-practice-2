@@ -23,7 +23,7 @@ const datalinklist = [
 export default function Footer() {
     const location = useLocation()
     return (
-        <div className={` w-full h-[740px] bg-khakestary flex flex-col items-center ${location.pathname === "/login" || location.pathname === "/signup" ? "hidden" : ""} `}>
+        <div className={` w-full h-[760px] bg-khakestary flex flex-col items-center ${location.pathname === "/login" || location.pathname === "/signup" ? "hidden" : ""} `}>
             <ListLinkServices list={ListServices} />
             <ServicesFeatures data={dataContactus} links={datalinklist}/>
             <FooterC />
