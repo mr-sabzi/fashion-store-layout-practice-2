@@ -26,7 +26,7 @@ export const ProductCaptionLeft = ({ data = {} }) => {
   const handleAddToCart = () => {
     dispatch(
       addcart({
-        ...data.data,
+        ...data,
         color: tabcolor,
         qyn: count,
 
