@@ -5,7 +5,7 @@ import DataProductTabs from '../../molecules/ProductTabs/DataProductTabs'
 function ProductsTab() {
     return (
         <div className='flex justify-center w-full mt-16 rtl'>
-            <div className='w-[80%] h-36'>
+            <div className='w-[80%]'>
                 <BtnActiveTab />
                 <DataProductTabs />
             </div>

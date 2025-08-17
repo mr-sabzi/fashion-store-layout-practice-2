@@ -16,13 +16,13 @@ export default function DataProductTabs() {
   
   return (
     <>
-      <div className="w-full mt-3 rtl ">
+      <div className="w-full rtl">
 
         {activeHead == "des" && (
-          <>
-            <H2 classname="font-bold text-[32px] bg-black h-[150px]">{productDeatails?.data?.title}</H2>
-            <P classname="text-[32px]">fffff</P>
-          </>
+          <div className="w-full h-full">
+            <H2 classname="font-bold text-[32px]">{productDeatails?.data?.title}</H2>
+            <P classname="text-[32px]">{productDeatails?.data?.description}</P>
+          </div>
         )}
         {activeHead === "items" && <P>a</P>}
         {activeHead === "reviews" && <P>a</P>}
