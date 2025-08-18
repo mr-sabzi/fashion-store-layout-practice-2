@@ -73,7 +73,7 @@ export default function DataProductTabs() {
 
                       <div className="flex mb-2">
                         {[...Array(totalStars)].map((_, i) => (
-                          <span
+                          <z
                             key={i}
                             className="text-yellow-400 text-xl mr-1"
                           >
@@ -82,7 +82,7 @@ export default function DataProductTabs() {
                             ) : (
                               <Icon name="starsK" />
                             )}
-                          </span>
+                          </z>
                         ))}
                       </div>
 
