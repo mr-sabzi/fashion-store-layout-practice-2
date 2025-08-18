@@ -85,7 +85,7 @@ export const ProductCaptionLeft = ({ data = {} }) => {
           <div className="flex gap-2 mt-3">
             {Sizes.map((item) => (
               <Button
-                onClick={() => settabsize(item)}
+                onclick={() => settabsize(item)}
                 classname={`px-4 py-3 border rounded ${
                   tabsize === item
                     ? "bg-yellow-400 text-white "
@@ -98,7 +98,7 @@ export const ProductCaptionLeft = ({ data = {} }) => {
           </div>
           <div className="flex items-end gap-4">
             <Button
-              onClick={handleAddToCart}
+              onclick={handleAddToCart}
               classname="mt-16 bg-yellow-400  px-6 py-[15px] gap-[10px] rounded font-vazir text-[21px] font-medium hover:bg-yellow-500 text-white flex justify-end w-[40%] items-center"
             >
               افزودن به سبد خرید <Icon name="addcart2" />
@@ -106,7 +106,7 @@ export const ProductCaptionLeft = ({ data = {} }) => {
 
             <div className="mt-6 flex items-center h-[60px]  w-[20%] rounded border-[#00000080] border justify-between">
               <Button
-                onClick={() => setcount((a) => ( a - 1))}
+                onclick={() => setcount((a) => ( a - 1))}
                 disabled={count == 1}
                 classname="w-[29%] h-[100%] border-r border-[#00000080]  hover:bg-gray-300"
               >
@@ -114,7 +114,7 @@ export const ProductCaptionLeft = ({ data = {} }) => {
               </Button>
               <Span classname="text-lg font-bold">{count}</Span>
               <Button
-                onClick={() => setcount((a) => a + 1)} 
+                onclick={() => setcount((a) => a + 1)} 
                   disabled={count == data.stock}
                 classname="w-[29%] h-[100%]  border-l border-[#00000080] hover:bg-gray-300"
               >
