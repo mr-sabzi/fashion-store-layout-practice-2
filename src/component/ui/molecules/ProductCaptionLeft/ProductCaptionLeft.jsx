@@ -61,7 +61,7 @@ export const ProductCaptionLeft = ({ data = {} }) => {
           </P>
 
           <P classname="mt-5 text-[20px]">
-            رنگ : <span >{tabcolor.name}</span>
+            رنگ : <Span >{tabcolor.name}</Span>
           </P>
           <div className="flex gap-3 mt-3">
             {Colors.map((item) => (
@@ -80,7 +80,7 @@ export const ProductCaptionLeft = ({ data = {} }) => {
           </div>
 
           <P classname="mt-5  text-[20px]" >
-            سایز : <span >{tabsize}</span>
+            سایز : <Span >{tabsize}</Span>
           </P>
           <div className="flex gap-2 mt-3">
             {Sizes.map((item) => (
