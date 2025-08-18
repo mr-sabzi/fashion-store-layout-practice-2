@@ -21,7 +21,7 @@ export default function ProductDetails() {
       dispatch(fetchProductsDeatails(id));
     }
 
-  }, [id]); 
+  }, [id]);
     useEffect(() => {
     if (productDeatails.category) {
       dispatch(fetchsmilarProductsDeatails(productDeatails.category));

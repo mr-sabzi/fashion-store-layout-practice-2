@@ -9,7 +9,7 @@ export default function LatestProducts({title, data}) {
     if (loading) return <H1>loading...</H1>
     if (error) return <H1>{error}</H1>
     return (
-        <div className="flex items-center justify-center my-[60px] w-full">
+        <div className="flex items-center justify-center w-full">
             <CartProductLast title={title} data={data}/>
         </div>
     )
