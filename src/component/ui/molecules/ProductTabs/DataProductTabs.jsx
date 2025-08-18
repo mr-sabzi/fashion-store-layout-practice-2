@@ -55,12 +55,12 @@ export default function DataProductTabs() {
       {activeHead === "rewies" && (
         <div className="w-full flex   ">
           <div className="w-[60%] h-full flex flex-col justify-between ">
-            {productDeatails?.reviews?.map((rev, index) => {
+            {productDeatails?.reviews?.map((rev) => {
               const rating = Math.round(rev.rating || 0);
               const totalStars = 5;
 
               return (
-                <div key={index} className=" border-b-2 pb-11 mt-11">
+                <div  className=" border-b-2 pb-11 mt-11">
                   <div className="flex gap-3">
                     <Icon name="Profilee" />
                     <div>

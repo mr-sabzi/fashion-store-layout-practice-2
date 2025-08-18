@@ -21,7 +21,7 @@ useEffect(() => {
         {image && <Img src={image} classname=" h-full " />}
       </div>
 
-
+/
       <div className="w-[100%] h-[20%] flex justify-around">
         {images.map((img) => (
           <div

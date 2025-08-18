@@ -7,7 +7,7 @@ export default function Category1() {
     return (
         <div className="w-[78.33%] h-[248px] gap-3 flex justify-center">
             {dataCategory1.map((item,index) => (
-                <CategoryContent1 key={index} index={index} {...item}/>
+                <CategoryContent1 index={index} {...item}/>
             ))}
 
         </div>
