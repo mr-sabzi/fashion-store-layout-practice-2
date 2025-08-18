@@ -19,14 +19,20 @@ export default function MainProducts({ data }) {
             {console.log(item.discountPercentage)}
             <div
               key={index}
-              className="h-[330px] w-[223px] justify-between flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4"
+              className="h-[330px] w-[223px] gap-4 flex flex-col bg-white rounded-[13px] overflow-hidden shadow-shadow3 p-4"
             >
-              <Img classname="h-[170px]" src={item.thumbnail} />
+              <Img classname="h-[170px] w-full" src={item.thumbnail} />
               <P>{item.title}</P>
-              <div className="flex justify-between">
-                <Span classname={`rtl font-vazir w-full ${item.discountPercentage > 10 && "line-through"} flex justify-center`}>
+              <div className="flex h-[100px] justify-end flex-col gap-2 text-[21px] text-center">
+                {item.discountPercentage > 10 && (
+                  <Span classname="font-BYekan text-yellowc rtl">
+                    {(item.price - (item.price * item.discountPercentage /100)).toFixed(2)} تومان
+                  </Span>
+                )}
+                <Span classname={`rtl font-vazir w-full ${item.discountPercentage > 10 && "line-through"} text-[16px] flex justify-center`}>
                   {item.price} تومان
                 </Span>
+
               </div>
             </div>
           </Link>
